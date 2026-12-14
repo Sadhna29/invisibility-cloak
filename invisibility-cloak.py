@@ -48,3 +48,13 @@ while cap.isOpened():
     
     cloak_area = cv2.bitwise_and(background, background, mask=red_mask)
     visible_area = cv2.bitwise_and(frame, frame, mask=inverse_mask)
+
+    final_output = cv2.addWeighted(cloak_area, 1, visible_area, 1, 0)
+
+    cv2.imshow("Invisibility Cloak", final_output)
+
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
