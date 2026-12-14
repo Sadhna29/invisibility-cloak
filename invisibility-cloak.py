@@ -46,4 +46,5 @@ while cap.isOpened():
 
     inverse_mask = cv2.bitwise_not(red_mask)
     
-    
+    cloak_area = cv2.bitwise_and(background, background, mask=red_mask)
+    visible_area = cv2.bitwise_and(frame, frame, mask=inverse_mask)
