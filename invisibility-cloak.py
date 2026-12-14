@@ -40,5 +40,9 @@ while cap.isOpened():
 
     red_mask = mask1 + mask2
 
+    kernel = np.ones((3, 3), np.uint8)
+    red_mask = cv2.morphologyEx(red_mask, cv2.MORPH_OPEN, kernel, iterations=2)
+    red_mask = cv2.dilate(red_mask, kernel, iterations=1)
+
     
     
