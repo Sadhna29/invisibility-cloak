@@ -15,3 +15,7 @@ if not ret:
     print("Failed")
     cap.release()
     exit()
+
+
+background = np.flip(background, axis=1)
+print("Background captured. Step in with bright red cloth")
