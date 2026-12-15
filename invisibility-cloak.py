@@ -28,8 +28,10 @@ while cap.isOpened():
     
     frame = np.flip(frame, axis=1)
 
+    #convert colour to hsv format
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
+    #combine both red masks
     lower_red1 = np.array([0, 120, 70])
     upper_red1 = np.array([10, 255, 255])
     mask1 = cv2.inRange(hsv, lower_red1, upper_red1)
