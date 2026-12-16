@@ -53,6 +53,7 @@ while cap.isOpened():
 
     final_output = cv2.addWeighted(cloak_area, 1, visible_area, 1, 0)
 
+    #display final output
     cv2.imshow("Invisibility Cloak", final_output)
 
     if cv2.waitKey(1) & 0xFF == ord('q'):
