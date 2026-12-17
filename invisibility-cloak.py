@@ -56,8 +56,10 @@ while cap.isOpened():
     #display final output
     cv2.imshow("Invisibility Cloak", final_output)
 
+    #end program if esc or q is pressed
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
+#close all windows
 cap.release()
 cv2.destroyAllWindows()
